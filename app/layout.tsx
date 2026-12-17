@@ -58,6 +58,22 @@ export default function RootLayout({
         <Script id="monetag-in-page-push" strategy="afterInteractive">
           {`(function(s){s.dataset.zone='12172421',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
         </Script>
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              async
+              src="https://www.googletagmanager.com/gtag/js?id=G-7FLWKP07XC"
+            />
+            <Script id="google-analytics">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-7FLWKP07XC');
+              `}
+            </Script>
+          </>
+        )}
         {/* Adsterra social bar */}
         <Script
           src="https://bauval.org/14/6ea03aae32b109158dee52a286058c02"
